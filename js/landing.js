@@ -1,33 +1,19 @@
-﻿// ===== NAVBAR =====
-const navbar = document.getElementById('navbar');
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
-
-window.addEventListener('scroll', () => {
-  const scrolled = window.scrollY > 60;
-  navbar.classList.toggle('scrolled', scrolled);
-  if (scrolled) {
-    navLinks.classList.remove('nav-hidden');
-    navLinks.classList.add('nav-visible');
-  } else {
-    navLinks.classList.add('nav-hidden');
-    navLinks.classList.remove('nav-visible');
-  }
-});
-
-if (navToggle) {
-  navToggle.addEventListener('click', () => {
-    navToggle.classList.toggle('active');
-    navLinks.classList.toggle('open');
-    document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
-  });
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    navToggle.classList.remove('active');
-    navLinks.classList.remove('open');
-    document.body.style.overflow = '';
-  }));
+(()=>{
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const menu=document.querySelector('#navToggle'),links=document.querySelector('#navLinks');
+function toggle(open){
+ menu.classList.toggle('active',open);
+ links.classList.toggle('open',open);
+ menu.setAttribute('aria-expanded',open);
+ document.body.style.overflow=open?'hidden':'';
 }
-
+menu.onclick=()=>toggle(!links.classList.contains('open'));
+links.onclick=()=>toggle(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && links.classList.contains('open')){toggle(false);menu.focus()}});
+if(document.body.classList.contains('index')){
+ const key=location.hash.slice(1);
+ if(['services','pricing','contact'].includes(key))location.replace(key+'.html');
+}
 // ===== SCROLL REVEAL =====
 const revealEls = document.querySelectorAll('.reveal');
 const revealObs = new IntersectionObserver((entries) => {
@@ -40,14 +26,8 @@ const revealObs = new IntersectionObserver((entries) => {
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 revealEls.forEach(el => revealObs.observe(el));
 
-// ===== SMOOTH SCROLL =====
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', function(e) {
-    const t = document.querySelector(this.getAttribute('href'));
-    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
-  });
-});
 
+if(!reduced){
 // ===== HERO INTRO SEQUENCE =====
 (function() {
   const logo = document.getElementById('heroLogo');
@@ -58,8 +38,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   const letters = title.querySelectorAll('.letter');
   const LOGO_DELAY = 500;
   const BURST_DURATION = 400;
-  const LETTER_START = 1800;
-  const LETTER_GAP = 160;
+  const LETTER_START = 700;
+  const LETTER_GAP = 85;
   const FLASH_DURATION = 250;
   const SUBTITLE_DELAY = 700;
 
@@ -77,88 +57,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 
   const subtitleTime = LETTER_START + letters.length * LETTER_GAP + SUBTITLE_DELAY;
   setTimeout(() => subtitle.classList.add('lit'), subtitleTime);
-})();
-
-// ===== TYPEWRITER EFFECT =====
-(function() {
-  const container = document.getElementById('typewriterContainer');
-  if (!container) return;
-
-  const lines = [
-    { text: 'Κολλάει το PC;', classes: [] },
-    { text: 'Το λάπτοπ;', classes: [] },
-    { text: 'Το τάμπλετ;', classes: [] },
-    { text: 'Ή μήπως το κινητό σου;', classes: [] },
-    { text: 'Έσπασε η οθόνη σου;', classes: [] },
-    { text: 'Μη Σκάς!!', classes: ['problem-answer'] },
-    { text: 'Ο Bytefixer είναι εδώ!', classes: ['problem-hero'], brand: 'Bytefixer' },
-  ];
-
-  const CHAR_SPEED = 35;
-  const LINE_PAUSE = 400;
-  const PUNCHLINE_PAUSE = 900;
-  let started = false;
-
-  function createCursor() {
-    const cur = document.createElement('span');
-    cur.className = 'cursor';
-    return cur;
-  }
-
-  function typeLine(lineObj, callback) {
-    const div = document.createElement('div');
-    div.className = 'problem-line';
-    lineObj.classes.forEach(cls => div.classList.add(cls));
-
-    const textSpan = document.createElement('span');
-    textSpan.className = 'typed-text';
-    const cursor = createCursor();
-
-    div.appendChild(textSpan);
-    div.appendChild(cursor);
-    container.appendChild(div);
-
-    const chars = lineObj.text.split('');
-    let i = 0;
-
-    function typeNext() {
-      if (i < chars.length) {
-        textSpan.textContent += chars[i];
-        i++;
-        setTimeout(typeNext, CHAR_SPEED);
-      } else {
-        if (lineObj.brand) {
-          textSpan.innerHTML = textSpan.textContent.replace(
-            lineObj.brand,
-            `<span class="brand-pop">${lineObj.brand}</span>`
-          );
-        }
-        cursor.classList.add('done');
-        setTimeout(callback, LINE_PAUSE);
-      }
-    }
-    typeNext();
-  }
-
-  function typeAllLines(index) {
-    if (index >= lines.length) return;
-    const extraPause = (index === 5) ? PUNCHLINE_PAUSE : 0;
-    setTimeout(() => {
-      typeLine(lines[index], () => typeAllLines(index + 1));
-    }, extraPause);
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting && !started) {
-        started = true;
-        observer.disconnect();
-        setTimeout(() => typeAllLines(0), 400);
-      }
-    });
-  }, { threshold: 0.3 });
-
-  observer.observe(document.getElementById('hype'));
 })();
 
 // ===== 3D WARP SPEED LINES (BLUE) =====
@@ -196,9 +94,9 @@ function initWarp(canvasId) {
       const x1 = cx + cos * td, y1 = cy + sin * td;
       const x2 = cx + cos * this.dist, y2 = cy + sin * this.dist;
       const g = ctx.createLinearGradient(x1, y1, x2, y2);
-      g.addColorStop(0, `rgba(59,130,246,0)`);
-      g.addColorStop(0.5, `rgba(59,130,246,${this.opacity * 0.3})`);
-      g.addColorStop(1, `rgba(6,182,212,${this.opacity * 0.5})`);
+      g.addColorStop(0, `rgba(37,99,235,0)`);
+      g.addColorStop(0.5, `rgba(37,99,235,${this.opacity * 0.3})`);
+      g.addColorStop(1, `rgba(37,99,235,${this.opacity * 0.5})`);
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
       ctx.strokeStyle = g; ctx.lineWidth = this.thickness; ctx.stroke();
     }
@@ -246,7 +144,7 @@ function initParticles(canvasId) {
       this.ps = 0.005 + Math.random() * 0.015;
       this.po = Math.random() * Math.PI * 2;
       this.cop = 0;
-      this.useCyan = Math.random() > 0.6;
+      this.deepBlue = Math.random() > 0.6;
     }
     update(t) {
       this.x += this.vx; this.y += this.vy;
@@ -255,9 +153,9 @@ function initParticles(canvasId) {
       this.cop = this.op * (0.5 + 0.5 * Math.sin(t * this.ps + this.po));
     }
     draw() {
-      const r = this.useCyan ? 6 : 59;
-      const gr = this.useCyan ? 182 : 130;
-      const b = this.useCyan ? 212 : 246;
+      const r = this.deepBlue ? 20 : 37;
+      const gr = this.deepBlue ? 59 : 99;
+      const b = this.deepBlue ? 170 : 235;
       const g = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.r * 3);
       g.addColorStop(0, `rgba(${r},${gr},${b},${this.cop})`);
       g.addColorStop(0.4, `rgba(${r},${gr},${b},${this.cop * 0.4})`);
@@ -289,12 +187,21 @@ function initParticles(canvasId) {
   animate();
 }
 
-// Initialize effects on both sections
-initWarp('warpCanvas');
-initWarp('warpCanvas2');
-initParticles('particlesCanvas');
-initParticles('particlesCanvas2');
 
+initWarp('warpCanvas');initParticles('particlesCanvas');
+const label=document.querySelector('.typed');
+if(label){
+ const lines=['Κολλάει το PC;', 'Το λάπτοπ;', 'Το τάμπλετ;', 'Ή μήπως το κινητό σου;', 'Έσπασε η οθόνη σου;', 'Μη Σκάς!!', 'Ο Bytefixer είναι εδώ!'];
+ let i=0,j=0;
+ function type(){
+ const line=lines[i];
+ label.textContent=line.slice(0,++j);
+ if(j<line.length)setTimeout(type,45);
+ else if(++i<lines.length){j=0;setTimeout(type,1750)}
+ }
+ setTimeout(type,2400)
+}
+if(matchMedia('(pointer:fine)').matches){
 // ===== CUSTOM CURSOR =====
 (function() {
   const NUM_BALLS = 18;
@@ -356,7 +263,9 @@ initParticles('particlesCanvas2');
   });
 })();
 
-// ===== MODAL LOGIC =====
+
+}
+}else document.querySelectorAll('.letter,.subtitle,.logo-icon').forEach(el=>el.classList.add('lit'));
 const modalData = {
   'pc': 'Αναλαμβάνουμε την πλήρη διάγνωση και επισκευή του υπολογιστή ή του λάπτοπ σας. Από καθαρισμό ιών και εγκατάσταση Windows (Format), μέχρι αναβαθμίσεις σε SSD/RAM και επισκευές σε επίπεδο μητρικής.',
   'mobile': 'Άμεση αντικατάσταση σπασμένης οθόνης, μπαταρίας, ή χαλασμένης θύρας φόρτισης. Σώζουμε βρεγμένες συσκευές και αναλαμβάνουμε ανάκτηση δεδομένων, με γνήσια ή κορυφαίας ποιότητας ανταλλακτικά.',
@@ -364,19 +273,16 @@ const modalData = {
   'it': 'Ολοκληρωμένη τεχνική υποστήριξη για επιχειρήσεις και ιδιώτες. Προσφέρουμε απομακρυσμένη βοήθεια (Remote) για άμεση λύση, καθώς και συμβόλαια μηνιαίας συντήρησης για να έχετε το κεφάλι σας ήσυχο.'
 };
 
-function openModal(el) {
-  const titleEl = el.querySelector('h3');
-  if(!titleEl) return;
-  const title = titleEl.textContent;
-  const id = titleEl.getAttribute('data-id') || 'pc';
-  
-  document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalDesc').textContent = modalData[id] || 'Περισσότερες πληροφορίες σύντομα...';
-  document.getElementById('serviceModal').classList.add('active');
-}
 
-function closeModal(e, force = false) {
-  if (force || e.target.id === 'serviceModal') {
-    document.getElementById('serviceModal').classList.remove('active');
-  }
+const dialog=document.querySelector('dialog');
+if(dialog){
+ document.querySelectorAll('#services button').forEach(card=>card.onclick=()=>{
+ const title=card.querySelector('h3'),key=title.dataset.id;
+ dialog.querySelector('h2').textContent=title.textContent;
+ dialog.querySelector('p').textContent=modalData[key];
+ dialog.querySelector('a').href='pricing.html#'+key;
+ dialog.showModal();
+ });
+ dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 }
+})();

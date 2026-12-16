@@ -1,72 +1,69 @@
 <!DOCTYPE html>
+
 <html lang="el">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Άρθρο — Bytefixer Blog</title>
-  <meta name="description" content="Bytefixer Blog — οδηγοί και συμβουλές τεχνολογίας.">
-  <meta property="og:title" content="Bytefixer Blog">
-  <meta property="og:description" content="Οδηγοί και συμβουλές τεχνολογίας.">
-  <meta property="og:type" content="article">
-  <meta property="og:image" content="">
-  <meta name="theme-color" content="#3b82f6">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/landing.css">
-  <link rel="stylesheet" href="css/blog.css">
-  <link rel="icon" href="icons/logo.jpg" type="image/jpeg">
-  <link rel="apple-touch-icon" href="icons/logo.jpg">
-</head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Άρθρο — Bytefixer Blog</title>
+<meta content="Bytefixer Blog — οδηγοί και συμβουλές τεχνολογίας." name="description"/>
+<meta content="Bytefixer Blog" property="og:title"/>
+<meta content="Οδηγοί και συμβουλές τεχνολογίας." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="" property="og:image"/>
+<meta content="#2563eb" name="theme-color"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="css/landing.css" rel="stylesheet"/>
+<link href="css/blog.css" rel="stylesheet"/>
+<link href="icons/byte-32.png" rel="icon" type="image/png"/>
+<link href="icons/byte-180.png" rel="apple-touch-icon"/>
+<link rel="stylesheet" href="css/pages.css"/></head>
 <body class="blog-page article-page">
-
-  <div class="read-progress" id="readProgress"></div>
-
-  <!-- NAVBAR -->
-  <nav class="navbar scrolled" id="navbar">
-    <div class="container">
-      <a href="index.html" class="nav-logo">
-        <img src="icons/logo.jpg" alt="Bytefixer Logo" width="32" height="32" style="display:block; clip-path:inset(7% round 50%);">
-        <span><span style="color:#fff">Byte</span><span style="color:#2563eb">fixer</span></span>
-      </a>
-      <div class="nav-links" id="navLinks">
-        <a href="index.html">Αρχική</a>
-        <a href="index.html#services">Υπηρεσίες</a>
-        <a href="index.html#pricing">Τιμές</a>
-        <a href="blog.html" class="active">Blog</a>
-        <a href="index.html#contact">Επικοινωνία</a>
-        <a href="tel:+306933194753" class="nav-cta">📞 Καλέστε μας</a>
-      </div>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
-    </div>
-  </nav>
-
-  <main id="articleRoot">
-    <!-- Rendered by js/article.js -->
-    <div class="article-loading"><div class="spinner"></div></div>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <a href="index.html" class="nav-logo footer-logo-always">
-          <img src="icons/logo.jpg" alt="Bytefixer Logo" width="28" height="28" style="display:block; clip-path:inset(7% round 50%);">
-          <span><span style="color:#fff">Byte</span><span style="color:#2563eb">fixer</span></span>
-        </a>
-        <div class="blog-footer-links">
-          <a href="index.html#services">Υπηρεσίες</a>
-          <a href="index.html#pricing">Τιμές</a>
-          <a href="blog.html">Blog</a>
-          <a href="index.html#contact">Επικοινωνία</a>
-        </div>
-      </div>
-      <div class="footer-copy">© 2025 Bytefixer. Με επιφύλαξη παντός δικαιώματος.</div>
-    </div>
-  </footer>
-
-  <div class="toast" id="toast"></div>
-
-  <script src="js/blog-data.js"></script>
-  <script src="js/blog-common.js"></script>
-  <script src="js/article.js"></script>
-</body>
+<div class="read-progress" id="readProgress"></div>
+<!-- NAVBAR -->
+<div class="sky" aria-hidden="true"><canvas id="warpCanvas"></canvas><canvas id="particlesCanvas"></canvas></div><nav class="navbar scrolled" id="navbar">
+<div class="container">
+<a class="nav-logo" href="index.html">
+<img alt="Bytefixer Logo" height="32" src="icons/byte.webp" style="display:block; clip-path:inset(7% round 50%);" width="32"/>
+<span><span style="color:#fff">Byte</span><span style="color:#2563eb">fixer</span></span>
+</a>
+<div class="nav-links" id="navLinks">
+<a href="index.html">Αρχική</a>
+<a href="services.html">Υπηρεσίες</a>
+<a href="pricing.html">Τιμές</a>
+<a href="e-shop.html">e-shop</a>
+<a aria-current="page" href="blog.html">Blog</a>
+<a href="contact.html">Επικοινωνία</a>
+<a class="nav-cta" href="tel:+306933194753">📞 Καλέστε μας</a>
+</div>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="Μενού" class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</div>
+</nav>
+<main id="articleRoot">
+<!-- Rendered by js/article.js -->
+<div class="article-loading"><div class="spinner"></div></div>
+</main>
+<!-- FOOTER -->
+<footer class="footer">
+<div class="container">
+<div class="footer-top">
+<a class="nav-logo footer-logo-always" href="index.html">
+<img alt="Bytefixer Logo" height="28" src="icons/byte.webp" style="display:block; clip-path:inset(7% round 50%);" width="28"/>
+<span><span style="color:#fff">Byte</span><span style="color:#2563eb">fixer</span></span>
+</a>
+<div class="blog-footer-links">
+<a href="services.html">Υπηρεσίες</a>
+<a href="pricing.html">Τιμές</a>
+<a href="e-shop.html">e-shop</a>
+<a href="blog.html">Blog</a>
+<a href="contact.html">Επικοινωνία</a>
+</div>
+</div>
+<div class="footer-copy">© 2026 Bytefixer. Με επιφύλαξη παντός δικαιώματος.</div>
+</div>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="js/blog-data.js"></script>
+<script src="js/blog-common.js"></script>
+<script src="js/article.js"></script>
+<script src="js/landing.js"></script></body>
 </html>

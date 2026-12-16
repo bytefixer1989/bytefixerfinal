@@ -7,9 +7,9 @@
 
   // Accent colour per category (keeps badges consistent across pages)
   const CATEGORY_COLORS = {
-    'Hardware':  '#3b82f6',
-    'Δίκτυα':    '#38bdf8',
-    'Κινητά':    '#38bdf8',
+    'Hardware':  '#2563eb',
+    'Δίκτυα':    '#2563eb',
+    'Κινητά':    '#2563eb',
     'Software':  '#34d399',
     'Ασφάλεια':  '#fb923c',
     'Επισκευές': '#facc15'
@@ -32,7 +32,7 @@
   }
 
   function categoryColor(cat) {
-    return CATEGORY_COLORS[cat] || '#3b82f6';
+    return CATEGORY_COLORS[cat] || '#2563eb';
   }
 
   function articleUrl(post) {

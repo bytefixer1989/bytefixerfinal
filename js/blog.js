@@ -174,6 +174,6 @@
 
   // ── Init ──
   if (state.category !== 'all' && !catCounts[state.category]) state.category = 'all';
-  B.initNav();
+  
   renderAll();
 })();

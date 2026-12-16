@@ -8,7 +8,7 @@
   const index = posts.findIndex(p => p.slug === slug);
   const post = posts[index];
 
-  B.initNav();
+  
 
   // Category-specific call to action shown under every article
   const CTA_BY_CATEGORY = {
@@ -60,7 +60,7 @@
           <p class="article-lead">${B.esc(post.excerpt)}</p>
           <div class="article-meta">
             <div class="author-mini">
-              <img src="icons/logo.jpg" alt="">
+              <img src="icons/byte.webp" alt="">
               <div><strong>Ομάδα Bytefixer</strong><span>Τεχνικοί επισκευών</span></div>
             </div>
             <div class="article-meta-items">
@@ -113,12 +113,12 @@
             <p>${B.esc(ctaText)}</p>
             <div class="article-cta-actions">
               <a href="tel:+306933194753" class="btn-primary">📞 693 319 4753</a>
-              <a href="index.html#pricing" class="btn-ghost">Δείτε τις τιμές</a>
+              <a href="pricing.html" class="btn-ghost">Δείτε τις τιμές</a>
             </div>
           </div>
 
           <div class="author-box">
-            <img src="icons/logo.jpg" alt="Bytefixer">
+            <img src="icons/byte.webp" alt="Bytefixer">
             <div>
               <span class="author-label">Συντάκτης</span>
               <h4>Ομάδα Bytefixer</h4>
@@ -191,7 +191,7 @@
       image: new URL(post.cover, location.href).href,
       datePublished: post.date,
       author: { '@type': 'Organization', name: 'Bytefixer' },
-      publisher: { '@type': 'Organization', name: 'Bytefixer', logo: { '@type': 'ImageObject', url: new URL('icons/logo.jpg', location.href).href } },
+      publisher: { '@type': 'Organization', name: 'Bytefixer', logo: { '@type': 'ImageObject', url: new URL('icons/byte.webp', location.href).href } },
       keywords: (post.tags || []).join(', ')
     });
     document.head.appendChild(s);
