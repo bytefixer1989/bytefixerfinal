@@ -56,7 +56,7 @@ if(!reduced){
   });
 
   const subtitleTime = LETTER_START + letters.length * LETTER_GAP + SUBTITLE_DELAY;
-  setTimeout(() => subtitle.classList.add('lit'), subtitleTime);
+  setTimeout(() => subtitle?.classList.add('lit'), subtitleTime);
 })();
 
 // ===== 3D WARP SPEED LINES (BLUE) =====
