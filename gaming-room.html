@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="el"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gaming Room | Bytefixer</title><style>
+a.langSwitch{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #48629a;border-radius:9px;padding:8px 11px;color:#fff;background:#121e39;line-height:1;font:600 13px/1.3 Inter,Arial,sans-serif;white-space:nowrap;flex-shrink:0;min-height:36px;margin-left:12px}
+a.langSwitch:hover,a.langSwitch:focus-visible{background:#215aea;color:white}
+.langSwitch svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+#navLinks,#links{margin-left:auto}
+@media(min-width:769px) and (max-width:1000px){#navLinks a{padding:9px 5px!important;font-size:13px}}
+@media(max-width:900px){header .langSwitch{margin-left:7px}}
+@media(max-width:768px){.navbar .langSwitch{margin-left:auto;margin-right:12px}}
+@media(max-width:480px){a.langSwitch{padding:6px 8px;gap:3px}.langSwitch span{display:none}.langSwitch:after{content:attr(hreflang);text-transform:uppercase}header .cta{margin-right:0}header .wrap{width:95%}header .menu{padding:3px}}
+@media(max-width:360px){header .cta{font-size:11px;padding:8px 4px}header .cta svg,header .langSwitch svg{display:none}}
+</style>
+<meta name="description" content="Σχεδίασε και υλοποίησε το gaming room των ονείρων σου.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="css/landing.css" rel="stylesheet"/>
+<link href="manifest.json" rel="manifest"/>
+<meta content="#2563eb" name="theme-color"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<link href="icons/byte-32.png" rel="icon" type="image/png"/>
+<link href="icons/byte-180.png" rel="apple-touch-icon"/>
+<link href="css/blog.css" rel="stylesheet"/><link rel="stylesheet" href="css/pages.css"/><link rel="stylesheet" href="css/header.css"/>
+<style>
+.room{position:relative;max-width:1380px;width:90%;margin:auto;min-height:94svh;display:grid;grid-template-columns: .87fr 1.13fr;gap:5%;align-items:center;padding:116px 0 64px}
+.room h1{font-size:clamp(38px,5vw,75px);letter-spacing:-.055em;line-height:1.04;margin:0 0 24px}
+.room em{font-style:normal;color:#8296ff}
+.room h2{font-size:clamp(21px,1.9vw,29px);line-height:1.28;margin:0 0 20px}
+.room p{font-size:clamp(16px,1.21vw,19px);color:#c8d1e6;line-height:1.62;margin:14px 0}
+.room .btn-primary{display:inline-flex;background:#1a4dd2;padding:14px 20px;border-radius:12px;margin-top:12px;color:white}
+.room figure{margin:0;min-width:0}
+.room img{width:100%;display:block;object-fit:cover}
+#scene{border-radius:20px;aspect-ratio:1.6;box-shadow:0 0 75px #5631fb38}
+.room figcaption{font-size:15px;margin:16px 0;color:#e5e9ff}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.shots button{padding:0;background:none;border-radius:9px;overflow:hidden;opacity:.72}
+.shots button:hover,.shots button:focus-visible,.shots [aria-pressed=true]{opacity:1;outline:2px solid #839dff;outline-offset:2px}
+.shots img{aspect-ratio:1.5}
+.room small{display:block;color:#a6aec4;margin-top:18px;font-size:12px;line-height:1.8}
+.room small a{color:inherit;text-decoration:underline}
+@media(max-width:850px){.room{grid-template-columns:1fr;gap:25px;padding:98px 0 40px}.room>div{display:contents}.room h1,.room h2,.room p,.room .btn-primary{margin:0}.room figure{grid-row:3}.room .btn-primary{justify-self:start}.room h1{font-size:11vw}.room{gap:18px}}
+</style></head><body class="classes"><nav class="navbar scrolled" id="navbar">
+<div class="container">
+<a class="nav-logo" href="index.html">
+<img alt="Bytefixer Logo" height="32" src="icons/byte.webp" style="display:block; clip-path:inset(7% round 50%);" width="32"/>
+<span><span style="color:#fff">Byte</span><span style="color:#2563eb">fixer</span></span>
+</a>
+<div class="nav-links" id="navLinks">
+<a href="index.html">Αρχική</a>
+<a href="services.html">Υπηρεσίες</a>
+
+<a href="e-shop.html">e-shop</a>
+<a href="blog.html">Blog</a>
+<a href="contact.html">Επικοινωνία</a>
+<a class="nav-cta" href="tel:+306933194753">📞 Καλέστε μας</a>
+</div>
+<a class="langSwitch" href="en/gaming-room.html" hreflang="en" lang="en" aria-label="Αλλαγή στα Αγγλικά"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg><span>English</span></a><button aria-controls="navLinks" aria-expanded="false" aria-label="Μενού" class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</div>
+</nav><div class="sky" aria-hidden="true"><canvas id="warpCanvas"></canvas><canvas id="particlesCanvas"></canvas></div><main class="room"><div><h1>Gaming <em>Room</em></h1><h2>Σχεδίασε και υλοποίησε το gaming room των ονείρων σου.</h2><p>Επίλεξε από το μηδέν κάθε εξάρτημα για το gaming PC σου, από τον επεξεργαστή και την κάρτα γραφικών μέχρι το κουτί και την ψύξη.</p><p>Διάλεξε το γραφείο, το κάθισμα και τον φωτισμό σου. Πρόσθεσε κρυφό φωτισμό με ταινίες RGB LED πίσω από την οθόνη ή κάτω από το γραφείο και ολοκλήρωσε τον χώρο με τη διακόσμηση που σου ταιριάζει.</p><a class="btn-primary" href="mailto:bytefixergr@gmail.com?subject=Gaming%20Room">Συζήτησε την ιδέα σου →</a></div>
+ <figure><img id="scene" src="images/rooms/1.jpg" alt="Μοβ φωτισμός και φωτεινές επιγραφές"><figcaption aria-live="polite">Μοβ φωτισμός και φωτεινές επιγραφές</figcaption><div class="shots"><button type="button" aria-pressed="true"><img src="images/rooms/1.jpg" alt="Μοβ φωτισμός και φωτεινές επιγραφές"></button><button type="button" aria-pressed="false"><img src="images/rooms/2.jpg" alt="Δύο οθόνες και αφίσες"></button><button type="button" aria-pressed="false"><img src="images/rooms/3.jpg" alt="Γεωμετρικά πάνελ με μπλε φωτισμό"></button><button type="button" aria-pressed="false"><img src="images/rooms/4.jpg" alt="Κρυφός φωτισμός πίσω από το γραφείο"></button></div><small>Unsplash · <a href="https://unsplash.com/photos/LFVBohYmtgc" target="_blank" rel="noopener">@chuckfortner</a> · <a href="https://unsplash.com/photos/0oqMvhc1ntw" target="_blank" rel="noopener">@elladon</a> · <a href="https://unsplash.com/photos/mHm1ASYNC0I" target="_blank" rel="noopener">@joshuakettle</a> · <a href="https://unsplash.com/photos/nmTm7knUnqs" target="_blank" rel="noopener">@tamarisco</a></small></figure></main>
+ <script>document.querySelectorAll('.shots button').forEach(button=>button.onclick=()=>{
+ const pic=button.querySelector('img'),scene=document.querySelector('#scene');
+ scene.src=pic.src;scene.alt=pic.alt;document.querySelector('figcaption').textContent=pic.alt;
+ document.querySelector('.shots [aria-pressed=true]').setAttribute('aria-pressed','false');button.setAttribute('aria-pressed','true')
+ })</script><footer class="footer">
+<div class="container">
+<div class="footer-top">
+<a class="nav-logo footer-logo-always" href="index.html">
+<img alt="Bytefixer Logo" height="28" src="icons/byte.webp" style="display:block; clip-path:inset(7% round 50%);" width="28"/>
+<span><span style="color:#fff">Byte</span><span style="color:#2563eb">fixer</span></span>
+</a>
+<div class="blog-footer-links">
+<a href="services.html">Υπηρεσίες</a>
+
+<a href="e-shop.html">e-shop</a>
+<a href="blog.html">Blog</a>
+<a href="contact.html">Επικοινωνία</a>
+</div>
+</div>
+<div class="footer-copy">© 2026 Bytefixer. Με επιφύλαξη παντός δικαιώματος.</div>
+</div>
+</footer><script src="js/landing.js"></script><script>
+(()=>{
+ const link=document.querySelector('.langSwitch'), en=document.documentElement.lang==='en';
+ const here=new URL(location.href),key='bytefixer.locale',target=en?'el':'en';
+ const categories={"\u0391\u03c3\u03c6\u03ac\u03bb\u03b5\u03b9\u03b1": "Security", "\u0395\u03c0\u03b9\u03c3\u03ba\u03b5\u03c5\u03ad\u03c2": "Repairs", "\u039a\u03b9\u03bd\u03b7\u03c4\u03ac": "Mobile", "\u0394\u03af\u03ba\u03c4\u03c5\u03b1": "Networking", "\u0395\u03c0\u03b9\u03c3\u03ba\u03b5\u03c5\u03ae": "Repair", "\u039f\u03b4\u03b7\u03b3\u03cc\u03c2": "Guide", "\u039c\u03c0\u03b1\u03c4\u03b1\u03c1\u03af\u03b1": "Battery", "\u0395\u03ba\u03c4\u03c5\u03c0\u03c9\u03c4\u03ad\u03c2": "Printers"};
+ function dest(){
+  const u=new URL(link.dataset.path,location.href);
+  u.search=location.search;u.hash=location.hash;
+  const cat=u.searchParams.get('cat');
+  if(cat){const pair=Object.entries(categories).find(([g,e])=>(en?e:g)===cat);if(pair)u.searchParams.set('cat',pair[en?0:1])}
+  if(document.querySelector('.tiles')){
+   const i=[...document.querySelectorAll('.tiles button')].findIndex(x=>x.getAttribute('aria-pressed')==='true');
+   if(i>=0){u.searchParams.set('service',['pc','mobile','network','it'][i]);if(u.hash&&u.hash!=='#work')u.hash='';}
+  }
+  return u.href
+ }
+ link.dataset.path=link.getAttribute('href');
+ link.href=dest();
+ link.addEventListener('click',()=>{link.href=dest();try{localStorage.setItem(key,target)}catch{}})
+ try{
+  if(!en&&here.pathname==='/'&&localStorage.getItem(key)==='en')location.replace(dest());
+  if(en)localStorage.setItem(key,'en');
+ }catch{}
+})();
+</script></body></html>
