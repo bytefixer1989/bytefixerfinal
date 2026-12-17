@@ -113,7 +113,7 @@
             <p>${B.esc(ctaText)}</p>
             <div class="article-cta-actions">
               <a href="tel:+306933194753" class="btn-primary">📞 693 319 4753</a>
-              <a href="pricing.html" class="btn-ghost">Δείτε τις τιμές</a>
+              <a href="services.html#work" class="btn-ghost">Δείτε τις τιμές</a>
             </div>
           </div>
 

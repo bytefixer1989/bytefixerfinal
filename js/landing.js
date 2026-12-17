@@ -12,7 +12,7 @@ links.onclick=()=>toggle(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && links.classList.contains('open')){toggle(false);menu.focus()}});
 if(document.body.classList.contains('index')){
  const key=location.hash.slice(1);
- if(['services','pricing','contact'].includes(key))location.replace(key+'.html');
+ if(key==='pricing')location.replace('services.html#work');else if(['services','contact'].includes(key))location.replace(key+'.html');
 }
 // ===== SCROLL REVEAL =====
 const revealEls = document.querySelectorAll('.reveal');
@@ -266,23 +266,4 @@ if(matchMedia('(pointer:fine)').matches){
 
 }
 }else document.querySelectorAll('.letter,.subtitle,.logo-icon').forEach(el=>el.classList.add('lit'));
-const modalData = {
-  'pc': 'Αναλαμβάνουμε την πλήρη διάγνωση και επισκευή του υπολογιστή ή του λάπτοπ σας. Από καθαρισμό ιών και εγκατάσταση Windows (Format), μέχρι αναβαθμίσεις σε SSD/RAM και επισκευές σε επίπεδο μητρικής.',
-  'mobile': 'Άμεση αντικατάσταση σπασμένης οθόνης, μπαταρίας, ή χαλασμένης θύρας φόρτισης. Σώζουμε βρεγμένες συσκευές και αναλαμβάνουμε ανάκτηση δεδομένων, με γνήσια ή κορυφαίας ποιότητας ανταλλακτικά.',
-  'network': 'Μελέτη και εγκατάσταση δικτύων για το σπίτι ή την επιχείρησή σας. Ενίσχυση σήματος WiFi σε τυφλά σημεία (Mesh συστήματα), παραμετροποίηση router και εγκατάσταση καμερών ασφαλείας (CCTV).',
-  'it': 'Ολοκληρωμένη τεχνική υποστήριξη για επιχειρήσεις και ιδιώτες. Προσφέρουμε απομακρυσμένη βοήθεια (Remote) για άμεση λύση, καθώς και συμβόλαια μηνιαίας συντήρησης για να έχετε το κεφάλι σας ήσυχο.'
-};
-
-
-const dialog=document.querySelector('dialog');
-if(dialog){
- document.querySelectorAll('#services button').forEach(card=>card.onclick=()=>{
- const title=card.querySelector('h3'),key=title.dataset.id;
- dialog.querySelector('h2').textContent=title.textContent;
- dialog.querySelector('p').textContent=modalData[key];
- dialog.querySelector('a').href='pricing.html#'+key;
- dialog.showModal();
- });
- dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-}
 })();
