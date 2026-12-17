@@ -60,7 +60,7 @@
           <p class="article-lead">${B.esc(post.excerpt)}</p>
           <div class="article-meta">
             <div class="author-mini">
-              <img src="../icons/byte.webp" alt="">
+              <img src="../icons/byte.webp?v=26" alt="">
               <div><strong>Bytefixer team</strong><span>Repair technicians</span></div>
             </div>
             <div class="article-meta-items">
@@ -118,7 +118,7 @@
           </div>
 
           <div class="author-box">
-            <img src="../icons/byte.webp" alt="Bytefixer">
+            <img src="../icons/byte.webp?v=26" alt="Bytefixer">
             <div>
               <span class="author-label">Author</span>
               <h4>Bytefixer team</h4>
@@ -191,7 +191,7 @@
       image: new URL(post.cover, location.href).href,
       datePublished: post.date,
       author: { '@type': 'Organization', name: 'Bytefixer' },
-      publisher: { '@type': 'Organization', name: 'Bytefixer', logo: { '@type': 'ImageObject', url: new URL('../icons/byte.webp', location.href).href } },
+      publisher: { '@type': 'Organization', name: 'Bytefixer', logo: { '@type': 'ImageObject', url: new URL('../icons/byte.webp?v=26', location.href).href } },
       keywords: (post.tags || []).join(', ')
     });
     document.head.appendChild(s);

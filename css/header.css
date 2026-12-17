@@ -29,3 +29,26 @@ body button, a.btn, a.btn-primary, a.btn-ghost, a.share-btn, a.chip, a.tag, a.cl
  font-display: swap;
 }
 #heroTitle {font-family:"Bytefixer Inter Black",Inter,sans-serif;font-weight:900}
+
+/* Keep the eight outer nodes visible in the horizontal emblem. */
+body img[src*="icons/byte.webp"]{
+ object-fit:contain;clip-path:none;border-radius:0;border:none;filter:none;
+}
+body .nav-logo img,header .logo img{width:clamp(42px,4vw,60px);height:auto;flex-shrink:0}
+body .nav-logo,header .logo{gap:7px}
+header .logo img{margin:0}
+body .author-mini img{width:50px;height:auto}
+body .author-box img{width:82px;height:auto;box-shadow:none}
+body #heroLogo img.hero-logo-img{width:110%;height:auto;flex:none;filter:none}
+@media(max-width:480px){
+ body .navbar .nav-logo,header .logo{gap:4px;font-size:16px}
+ body .navbar .nav-logo img,header .logo img{width:38px}
+}
+@media(min-width:769px) and (max-width:980px){
+ body .navbar .nav-logo img{width:35px}
+}
+body.index #navbar .nav-logo>span{
+ font-family:"Bytefixer Inter Black",Inter,sans-serif;
+ font-weight:900;letter-spacing:.085em;line-height:1;
+ font-size:clamp(15px,1.65vw,24px);white-space:nowrap
+}
