@@ -2,7 +2,17 @@
 <html lang="el"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>e-shop · Hardware | Bytefixer — Αλμυρός Μαγνησίας</title>
+<title>e-shop · Hardware | Bytefixer — Αλμυρός Μαγνησίας</title><style>
+a.langSwitch{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #48629a;border-radius:9px;padding:8px 11px;color:#fff;background:#121e39;line-height:1;font:600 13px/1.3 Inter,Arial,sans-serif;white-space:nowrap;flex-shrink:0;min-height:36px;margin-left:12px}
+a.langSwitch:hover,a.langSwitch:focus-visible{background:#215aea;color:white}
+.langSwitch svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+#navLinks,#links{margin-left:auto}
+@media(min-width:769px) and (max-width:1000px){#navLinks a{padding:9px 5px!important;font-size:13px}}
+@media(max-width:900px){header .langSwitch{margin-left:7px}}
+@media(max-width:768px){.navbar .langSwitch{margin-left:auto;margin-right:12px}}
+@media(max-width:480px){a.langSwitch{padding:6px 8px;gap:3px}.langSwitch span{display:none}.langSwitch:after{content:attr(hreflang);text-transform:uppercase}header .cta{margin-right:0}header .wrap{width:95%}header .menu{padding:3px}}
+@media(max-width:360px){header .cta{font-size:11px;padding:8px 4px}header .cta svg,header .langSwitch svg{display:none}}
+</style>
 <meta content="Hardware κατόπιν παραγγελίας στον Αλμυρό. Επεξεργαστές, SSD, περιφερειακά και εξοπλισμός δικτύου από το Bytefixer." name="description"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
 <link href="css/landing.css" rel="stylesheet"/>
@@ -26,7 +36,7 @@
 <a href="contact.html">Επικοινωνία</a>
 <a class="nav-cta" href="tel:+306933194753">📞 Καλέστε μας</a>
 </div>
-<button aria-controls="navLinks" aria-expanded="false" aria-label="Μενού" class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+<a class="langSwitch" href="en/e-shop.html" hreflang="en" lang="en" aria-label="Αλλαγή στα Αγγλικά"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg><span>English</span></a><button aria-controls="navLinks" aria-expanded="false" aria-label="Μενού" class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
 </div>
 </nav><div aria-hidden="true" class="sky"><canvas id="warpCanvas"></canvas><canvas id="particlesCanvas"></canvas></div><main class="container catalog">
 <span class="label"><span class="line"></span>BYTEFIXER HARDWARE</span>
@@ -159,4 +169,28 @@
 </div>
 <div class="footer-copy">© 2026 Bytefixer. Με επιφύλαξη παντός δικαιώματος.</div>
 </div>
-</footer><script src="js/landing.js"></script></body></html>
+</footer><script src="js/landing.js"></script><script>
+(()=>{
+ const link=document.querySelector('.langSwitch'), en=document.documentElement.lang==='en';
+ const here=new URL(location.href),key='bytefixer.locale',target=en?'el':'en';
+ const categories={"\u0391\u03c3\u03c6\u03ac\u03bb\u03b5\u03b9\u03b1": "Security", "\u0395\u03c0\u03b9\u03c3\u03ba\u03b5\u03c5\u03ad\u03c2": "Repairs", "\u039a\u03b9\u03bd\u03b7\u03c4\u03ac": "Mobile", "\u0394\u03af\u03ba\u03c4\u03c5\u03b1": "Networking", "\u0395\u03c0\u03b9\u03c3\u03ba\u03b5\u03c5\u03ae": "Repair", "\u039f\u03b4\u03b7\u03b3\u03cc\u03c2": "Guide", "\u039c\u03c0\u03b1\u03c4\u03b1\u03c1\u03af\u03b1": "Battery", "\u0395\u03ba\u03c4\u03c5\u03c0\u03c9\u03c4\u03ad\u03c2": "Printers"};
+ function dest(){
+  const u=new URL(link.dataset.path,location.href);
+  u.search=location.search;u.hash=location.hash;
+  const cat=u.searchParams.get('cat');
+  if(cat){const pair=Object.entries(categories).find(([g,e])=>(en?e:g)===cat);if(pair)u.searchParams.set('cat',pair[en?0:1])}
+  if(document.querySelector('.tiles')){
+   const i=[...document.querySelectorAll('.tiles button')].findIndex(x=>x.getAttribute('aria-pressed')==='true');
+   if(i>=0){u.searchParams.set('service',['pc','mobile','network','it'][i]);if(u.hash&&u.hash!=='#work')u.hash='';}
+  }
+  return u.href
+ }
+ link.dataset.path=link.getAttribute('href');
+ link.href=dest();
+ link.addEventListener('click',()=>{link.href=dest();try{localStorage.setItem(key,target)}catch{}})
+ try{
+  if(!en&&here.pathname==='/'&&localStorage.getItem(key)==='en')location.replace(dest());
+  if(en)localStorage.setItem(key,'en');
+ }catch{}
+})();
+</script></body></html>

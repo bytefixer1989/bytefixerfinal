@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Blog — Bytefixer | Guides, tips &amp; technology</title><style>
+a.langSwitch{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #48629a;border-radius:9px;padding:8px 11px;color:#fff;background:#121e39;line-height:1;font:600 13px/1.3 Inter,Arial,sans-serif;white-space:nowrap;flex-shrink:0;min-height:36px;margin-left:12px}
+a.langSwitch:hover,a.langSwitch:focus-visible{background:#215aea;color:white}
+.langSwitch svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+#navLinks,#links{margin-left:auto}
+@media(min-width:769px) and (max-width:1000px){#navLinks a{padding:9px 5px!important;font-size:13px}}
+@media(max-width:900px){header .langSwitch{margin-left:7px}}
+@media(max-width:768px){.navbar .langSwitch{margin-left:auto;margin-right:12px}}
+@media(max-width:480px){a.langSwitch{padding:6px 8px;gap:3px}.langSwitch span{display:none}.langSwitch:after{content:attr(hreflang);text-transform:uppercase}header .cta{margin-right:0}header .wrap{width:95%}header .menu{padding:3px}}
+@media(max-width:360px){header .cta{font-size:11px;padding:8px 4px}header .cta svg,header .langSwitch svg{display:none}}
+</style>
+<meta content="Computer, mobile, networking and security advice from the Bytefixer team in Almyros and Volos." name="description"/>
+<meta content="Blog — Bytefixer" property="og:title"/>
+<meta content="Guides, tips and solutions for computers, phones, networking and security." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="#2563eb" name="theme-color"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../css/landing.css" rel="stylesheet"/>
+<link href="../css/blog.css" rel="stylesheet"/>
+<link href="../icons/byte-32.png" rel="icon" type="image/png"/>
+<link href="../icons/byte-180.png" rel="apple-touch-icon"/>
+<link rel="stylesheet" href="../css/pages.css"/></head>
+<body class="blog-page">
+<!-- NAVBAR -->
+<div class="sky" aria-hidden="true"><canvas id="warpCanvas"></canvas><canvas id="particlesCanvas"></canvas></div><nav class="navbar scrolled" id="navbar">
+<div class="container">
+<a class="nav-logo" href="index.html">
+<img alt="Bytefixer Logo" height="32" src="../icons/byte.webp" style="display:block; clip-path:inset(7% round 50%);" width="32"/>
+<span><span style="color:#fff">Byte</span><span style="color:#2563eb">fixer</span></span>
+</a>
+<div class="nav-links" id="navLinks">
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+
+<a href="e-shop.html">e-shop</a>
+<a aria-current="page" href="blog.html">Blog</a>
+<a href="contact.html">Contact</a>
+<a class="nav-cta" href="tel:+306933194753">📞 Call us</a>
+</div>
+<a class="langSwitch" href="../blog.html" hreflang="el" lang="el" aria-label="Switch to Greek"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg><span>Ελληνικά</span></a><button aria-controls="navLinks" aria-expanded="false" aria-label="Menu" class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</div>
+</nav>
+<!-- HERO -->
+<header class="blog-hero">
+<div class="blog-hero-grid"></div>
+<div class="blog-hero-glow"></div>
+<div class="container">
+<div class="blog-hero-content">
+<span class="label"><span class="line"></span>Bytefixer Blog</span>
+<h1>Technology, <span class="gradient-text">made simple</span></h1>
+<p class="desc">Practical advice on computers, phones, networks and security from the technicians who work on them every day.</p>
+<div class="hero-stats">
+<div class="hero-stat"><strong id="statPosts">0</strong><span>Articles</span></div>
+<div class="hero-stat"><strong id="statCats">0</strong><span>Categories</span></div>
+<div class="hero-stat"><strong id="statMinutes">0'</strong><span>Reading time</span></div>
+</div>
+</div>
+</div>
+</header>
+<!-- FEATURED -->
+<section class="featured-section">
+<div class="container">
+<div id="featured"></div>
+</div>
+</section>
+<!-- TOOLBAR -->
+<section class="blog-toolbar" id="articles">
+<div class="container">
+<div class="toolbar-inner">
+<div class="cat-chips" id="catChips"></div>
+<div class="blog-search">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input aria-label="Search articles" id="blogSearch" placeholder="Search articles..." type="search"/>
+</div>
+</div>
+</div>
+</section>
+<!-- MAIN: GRID + SIDEBAR -->
+<section class="blog-main">
+<div class="container blog-layout">
+<div class="blog-content">
+<div class="results-info" id="resultsInfo"></div>
+<div class="post-grid" id="postGrid"></div>
+<div class="blog-empty" hidden="" id="blogEmpty">
+<svg fill="none" height="56" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="56"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<h3>No articles found</h3>
+<p>Try another search or category.</p>
+<button class="btn-ghost" id="resetFilters">Show all</button>
+</div>
+<div class="load-more-wrap">
+<button class="btn-ghost" hidden="" id="loadMore">Load more articles</button>
+</div>
+</div>
+<aside class="blog-sidebar">
+<div class="side-card side-cta">
+<div class="side-cta-icon">🛠️</div>
+<h4>Having trouble with your device?</h4>
+<p>Free diagnosis, a clear price before repairs begin and a warranty on our work.</p>
+<a class="btn-primary" href="tel:+306933194753">📞 693 319 4753</a>
+<a class="btn-ghost small" href="services.html#work">View prices</a>
+</div>
+<div class="side-card">
+<h4 class="side-title">Categories</h4>
+<ul class="side-cats" id="sideCats"></ul>
+</div>
+<div class="side-card">
+<h4 class="side-title">Recommended</h4>
+<div class="side-posts" id="sidePosts"></div>
+</div>
+<div class="side-card">
+<h4 class="side-title">Tags</h4>
+<div class="tag-cloud" id="tagCloud"></div>
+</div>
+</aside>
+</div>
+</section>
+<!-- CTA BAND -->
+<section class="cta-band">
+<div class="container">
+<div class="cta-band-inner reveal">
+<div>
+<h2>Still looking for an answer?</h2>
+<p>Tell us what went wrong. We complete most repairs the same day.</p>
+</div>
+<div class="cta-band-actions">
+<a class="btn-primary" href="tel:+306933194753">📞 Call us</a>
+<a class="btn-ghost" href="contact.html">Contact</a>
+</div>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="footer">
+<div class="container">
+<div class="footer-top">
+<a class="nav-logo footer-logo-always" href="index.html">
+<img alt="Bytefixer Logo" height="28" src="../icons/byte.webp" style="display:block; clip-path:inset(7% round 50%);" width="28"/>
+<span><span style="color:#fff">Byte</span><span style="color:#2563eb">fixer</span></span>
+</a>
+<div class="blog-footer-links">
+<a href="services.html">Services</a>
+
+<a href="e-shop.html">e-shop</a>
+<a href="blog.html">Blog</a>
+<a href="contact.html">Contact</a>
+</div>
+</div>
+<div class="footer-copy">© 2026 Bytefixer. All rights reserved.</div>
+</div>
+</footer>
+<script src="js/blog-data.js"></script>
+<script src="js/blog-common.js"></script>
+<script src="js/blog.js"></script>
+<script src="js/landing.js"></script><script>
+(()=>{
+ const link=document.querySelector('.langSwitch'), en=document.documentElement.lang==='en';
+ const here=new URL(location.href),key='bytefixer.locale',target=en?'el':'en';
+ const categories={"\u0391\u03c3\u03c6\u03ac\u03bb\u03b5\u03b9\u03b1": "Security", "\u0395\u03c0\u03b9\u03c3\u03ba\u03b5\u03c5\u03ad\u03c2": "Repairs", "\u039a\u03b9\u03bd\u03b7\u03c4\u03ac": "Mobile", "\u0394\u03af\u03ba\u03c4\u03c5\u03b1": "Networking", "\u0395\u03c0\u03b9\u03c3\u03ba\u03b5\u03c5\u03ae": "Repair", "\u039f\u03b4\u03b7\u03b3\u03cc\u03c2": "Guide", "\u039c\u03c0\u03b1\u03c4\u03b1\u03c1\u03af\u03b1": "Battery", "\u0395\u03ba\u03c4\u03c5\u03c0\u03c9\u03c4\u03ad\u03c2": "Printers"};
+ function dest(){
+  const u=new URL(link.dataset.path,location.href);
+  u.search=location.search;u.hash=location.hash;
+  const cat=u.searchParams.get('cat');
+  if(cat){const pair=Object.entries(categories).find(([g,e])=>(en?e:g)===cat);if(pair)u.searchParams.set('cat',pair[en?0:1])}
+  if(document.querySelector('.tiles')){
+   const i=[...document.querySelectorAll('.tiles button')].findIndex(x=>x.getAttribute('aria-pressed')==='true');
+   if(i>=0){u.searchParams.set('service',['pc','mobile','network','it'][i]);if(u.hash&&u.hash!=='#work')u.hash='';}
+  }
+  return u.href
+ }
+ link.dataset.path=link.getAttribute('href');
+ link.href=dest();
+ link.addEventListener('click',()=>{link.href=dest();try{localStorage.setItem(key,target)}catch{}})
+ try{
+  if(!en&&here.pathname==='/'&&localStorage.getItem(key)==='en')location.replace(dest());
+  if(en)localStorage.setItem(key,'en');
+ }catch{}
+})();
+</script></body>
+</html>
