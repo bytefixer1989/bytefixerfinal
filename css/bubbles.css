@@ -1,0 +1,53 @@
+:root{--orb:clamp(64px,4.8vw,70px);--pitch:clamp(10px,1.12vw,24px)}
+:is(#navbar,header) :is(#links,#navLinks).orbs{display:flex;gap:var(--pitch);align-items:center;justify-content:center}
+:is(#navbar,header) .orbs:is(#links,#navLinks) a{
+ display:grid;place-items:center;flex:none;width:var(--orb);height:var(--orb);box-sizing:border-box;position:relative;
+ border-radius:50%;border:1px solid #5b86e699;text-align:center;padding:0!important;
+ color:#f1f5ff;font:700 calc(var(--orb)*.121)/1.12 Inter,Arial,sans-serif;
+ background:radial-gradient(ellipse 66% 32% at 38% 3%,#9fbfff45,transparent),radial-gradient(circle at 50% 39%,#142958,#09132e 65%,#22469f);
+ box-shadow:inset 0 2px 6px #9dc5ff35,inset 0 -4px 14px #235cff45,0 0 15px #1350fa32;
+ transition:transform .24s,box-shadow .24s
+}
+.orbs a>span{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.orbs a b{font-size:.92em}
+.orbs a svg{width:calc(var(--orb)*.27);height:calc(var(--orb)*.27);color:#2563eb;filter:drop-shadow(0 0 5px #346aff)}
+:is(#navbar,header) .orbs:is(#links,#navLinks) a:is(:hover,:focus-visible,[aria-current]){
+ background:radial-gradient(circle at 38% 16%,#456eeb,#143991 62%,#091940);border-color:#abc6ff;box-shadow:inset 0 0 14px #749fff99,0 0 23px #245dff80;color:#fff
+}
+.orbs a:is(:hover,:focus-visible,[aria-current]) svg{color:white}
+.orbs a[aria-current]:after{display:none}
+@media(prefers-reduced-motion:no-preference){.orbs a:is(:hover,:focus-visible){transform:translateY(-3px) scale(1.055)}}
+@media(min-width:1101px){
+ #navbar.navbar,header .wrap.row{height:calc(var(--orb) + 18px)}
+ #navbar.navbar{background:#060a15f7}
+ body:has(#navbar){padding-top:calc(var(--orb) - 50px)}
+ body:has(#navbar) .blog-toolbar{top:calc(var(--orb) + 18px)}
+}
+@media(max-width:1100px){
+ #navbar .nav-toggle,header .menu{display:flex;align-items:center;justify-content:center;z-index:1010;color:white;background:none;border:0;cursor:pointer;font-size:26px}
+ :is(#navbar,header) :is(#links,#navLinks).orbs{
+  --orb:clamp(78px,21vw,88px);--pitch:clamp(12px,3vw,24px);
+  display:none;position:absolute;inset:100% 0 auto;width:100%;height:auto;max-height:calc(100dvh - 80px);overflow-y:auto;
+  padding:22px 4px 28px;background:#060b19fa;box-shadow:0 12px 30px #0007;grid-area:auto;grid-template-columns:repeat(4,var(--orb));z-index:1000
+ }
+ :is(#navbar,header) :is(#links,#navLinks).orbs.open{display:grid;opacity:1;pointer-events:auto;visibility:visible}
+}
+@media(max-width:520px){:is(#navbar,header) :is(#links,#navLinks).orbs{grid-template-columns:repeat(3,var(--orb))}}
+@media(max-width:520px){
+ .orbs a:nth-child(n+7){left:calc((var(--orb) + var(--pitch))/2)}
+}
+header .logo{gap:0}
+header .logo img{margin-right:7px}
+:is(#navbar,header) .orbs:is(#links,#navLinks) a{
+ background:none!important;border:0!important;box-shadow:none!important;border-radius:0;color:#dbe5fa;font-size:11px
+}
+.orbs a svg{width:20px;height:20px;filter:none}
+.orbs a b{font-size:inherit}
+:is(#navbar,header) .orbs:is(#links,#navLinks) a:is(:hover,:focus-visible,[aria-current]),
+.orbs a:is(:hover,:focus-visible,[aria-current]) svg{color:#2563eb}
+.orbs a:focus-visible{outline:2px solid #2563eb}
+@media(min-width:1101px){
+ :is(#navbar,header) :is(#links,#navLinks).orbs{gap:clamp(20px,calc(10vw - 90px),78px)}
+ :is(#navbar,header) .orbs:is(#links,#navLinks) a{width:auto;min-width:48px;font-size:clamp(11px,.92vw,13px)}
+ .orbs a>span{height:54px;justify-content:flex-start;gap:6px}
+}

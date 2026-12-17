@@ -223,11 +223,11 @@ function initParticles(canvasId) {
 initWarp('warpCanvas');initParticles('particlesCanvas');
 const label=document.querySelector('.typed');
 if(label){
- const lines=["PC freezing?", "Slow laptop?", "Tablet acting up?", "Or is it your phone?", "Cracked screen?", "Don’t worry!", "Bytefixer is here!"];
+ const lines=["PC freezing?", "Slow laptop?", "Tablet acting up?", "Or is it your phone?", "Cracked screen?", "Don’t worry!", "BYTEFIXER is here!"];
  let i=0,j=0;
  function type(){
  const line=lines[i];
- label.textContent=line.slice(0,++j);
+ paintTyped(line,++j);
  if(j<line.length)setTimeout(type,45);
  else if(++i<lines.length){j=0;setTimeout(type,1750)}
  }
@@ -305,6 +305,17 @@ if(!lite && matchMedia('(pointer:fine)').matches){
 }
 }else {
  document.querySelector('#heroLogo').classList.add('lit');
- document.querySelector('.typed').textContent=document.documentElement.lang==='el'?'Ο Bytefixer είναι εδώ!':'Bytefixer is here!';
+ paintTyped(document.documentElement.lang==='el'?'Ο BYTEFIXER είναι εδώ!':'BYTEFIXER is here!');
  }
 })();
+
+function paintTyped(line,count=line.length){
+ const target=document.querySelector('.typed');
+ const word=line.match(/FIXER|PC|λάπτοπ|τάμπλετ|κινητό|οθόνη|Σκάς|laptop|Tablet|phone|screen|worry/)[0];
+ const start=line.indexOf(word), end=start+word.length;
+ const accent=document.createElement('span');
+ accent.style.color='#2563eb';
+ accent.textContent=line.slice(start,Math.min(count,end));
+ target.style.color='#fff';
+ target.replaceChildren(line.slice(0,Math.min(start,count)),accent,line.slice(end,count));
+}
