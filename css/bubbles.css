@@ -34,7 +34,7 @@
 }
 @media(max-width:520px){:is(#navbar,header) :is(#links,#navLinks).orbs{grid-template-columns:repeat(3,var(--orb))}}
 @media(max-width:520px){
- .orbs a:nth-child(n+7){left:calc((var(--orb) + var(--pitch))/2)}
+ .orbs a:nth-child(n+7){left:auto}
 }
 header .logo{gap:0}
 header .logo img{margin-right:7px}
@@ -47,7 +47,9 @@ header .logo img{margin-right:7px}
 .orbs a:is(:hover,:focus-visible,[aria-current]) svg{color:#2563eb}
 .orbs a:focus-visible{outline:2px solid #2563eb}
 @media(min-width:1101px){
- :is(#navbar,header) :is(#links,#navLinks).orbs{gap:clamp(20px,calc(10vw - 90px),78px)}
+ :is(#navbar,header) :is(#links,#navLinks).orbs{gap:clamp(11px,calc(9vw - 89px),66px)}
  :is(#navbar,header) .orbs:is(#links,#navLinks) a{width:auto;min-width:48px;font-size:clamp(11px,.92vw,13px)}
  .orbs a>span{height:54px;justify-content:flex-start;gap:6px}
 }
+
+@media(min-width:521px) and (max-width:1100px){.orbs a:last-child{grid-column:2/4;justify-self:center}}
