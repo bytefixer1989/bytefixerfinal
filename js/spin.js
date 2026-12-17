@@ -1,0 +1,122 @@
+(()=>{
+ const hub=document.getElementById('heroLogo');
+ if(!hub)return;
+ const wheel=document.createElement('button');
+ wheel.type='button';
+ wheel.className='spin-wheel';
+ wheel.setAttribute('aria-label',document.documentElement.lang==='el'?'Περιστροφή δακτυλίου':'Spin the ring');
+ wheel.innerHTML='<i aria-hidden="true"></i>';
+ hub.append(wheel);
+ hub.classList.add('spin-ready');
+ const rotor=wheel.firstChild;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let angle=0,frame=0,velocity=0,last=0,entered=-1000,timer;
+ function tick(now){
+   const dt=Math.max(0,(now-last)/1000);
+   last=now;
+   const next=velocity*Math.exp(-1.32*dt);
+   angle=(angle+(velocity-next)/1.32)%360;
+   velocity=next;
+   rotor.style.transform='rotate('+angle+'deg)';
+   rotor.style.opacity=String(Math.min(1,velocity/160));
+   if(velocity>5 && !reduced.matches)frame=requestAnimationFrame(tick);
+   else{frame=velocity=0;rotor.style.opacity='0'}
+ }
+ function kick(){
+   if(reduced.matches){
+    wheel.classList.add('light');clearTimeout(timer);
+    timer=setTimeout(()=>wheel.classList.remove('light'),450);return
+   }
+   last=performance.now();
+   velocity=Math.min(2650,1950+velocity*.75);
+   rotor.style.opacity='1';
+   if(!frame)frame=requestAnimationFrame(tick);
+ }
+ wheel.addEventListener('pointerenter',e=>{
+   if(e.pointerType==='touch'||!document.body.classList.contains('entered'))return;
+   entered=performance.now();kick();
+ });
+ wheel.addEventListener('click',e=>{if(!e.detail||performance.now()-entered>180)kick()});
+})();
+
+// Electric arc between the wheel and the active navigation item.
+(()=>{
+ const orbit=document.querySelector('.orbit'),hub=document.querySelector('.spin-wheel');
+ if(!orbit||!hub)return;
+ const layer=document.createElement('canvas'),ctx=layer.getContext('2d');
+ layer.setAttribute('aria-hidden','true');
+ layer.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0;transition:opacity 120ms';
+ orbit.prepend(layer);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let active=null,frame=0,last=-100,over=null,focus=null;
+ function update(){
+  const target=over||focus;
+  if(active===target)return;
+  active=target;
+  cancelAnimationFrame(frame);
+  layer.style.opacity=active?'1':'0';
+  if(active){last=-100;frame=requestAnimationFrame(draw)}
+ }
+ function draw(now){
+  if(!active)return;
+  frame=requestAnimationFrame(draw);
+  if(now-last<45)return;
+  last=now;
+  const r=orbit.getBoundingClientRect(),a=hub.getBoundingClientRect(),b=active.querySelector('span').getBoundingClientRect();
+  const scale=Math.min(devicePixelRatio,2),w=Math.round(r.width*scale),h=Math.round(r.height*scale);
+  if(layer.width!==w||layer.height!==h){layer.width=w;layer.height=h}
+  ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,r.width,r.height);
+  const x=a.x+a.width/2-r.x,y=a.y+a.height/2-r.y;
+  const dx=b.x+b.width/2-r.x-x,dy=b.y+b.height/2-r.y-y;
+  const dist=Math.hypot(dx,dy),ux=dx/dist,uy=dy/dist;
+  const start=a.width*.463,len=Math.max(1,dist-start-b.width*.49);
+  const t=reduced.matches?0:now/1000;
+  ctx.save();ctx.translate(x+start*ux,y+start*uy);ctx.rotate(Math.atan2(dy,dx));
+  ctx.lineJoin='round';ctx.lineCap='round';
+  function stroke(path,color,width){
+   ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke(path)
+  }
+  function arc(x1,y1,x2,y2,seed,main){
+   const path=new Path2D(),size=Math.hypot(x2-x1,y2-y1);
+   const n=Math.max(5,Math.round(size/(main?7:5))),amp=Math.min(19,size*.095);
+   path.moveTo(x1,y1);
+   const pts=[];
+   for(let i=0;i<=n;i++){
+    const u=i/n,v=i+seed;
+    const wave=Math.sin(u*10+t*8+seed)*.52+Math.sin(v*2.35+t*19)*.32+Math.sin(v*17.3+t*12)*.26+Math.sin(v*v*3.1+t*23)*.34;
+    const j=amp*Math.sin(Math.PI*u)**.52;
+    const px=x1+(x2-x1)*u+j*.18*Math.sin(v*7+t*16),py=y1+(y2-y1)*u+j*wave;
+    pts.push([px,py]);path.lineTo(px,py)
+   }
+   if(main&&len>45){
+    for(let i=0;i<Math.min(5,Math.ceil(len/80));i++){
+     const [sx,sy]=pts[Math.floor(n*(.13+i*.156))];
+     const sign=i%2?1:-1;
+     arc(sx,sy,sx+Math.min(len*.22,48+i*6),sy+sign*Math.min(36,len*.16)*(1+.22*Math.sin(t*7+i)),i+2,false)
+    }
+   }
+   stroke(path,'#094fff22',main?19:6);stroke(path,'#195eff55',main?9:3);
+   stroke(path,'#549cff',main?3.6:1.15);
+   stroke(path,main?'#f4fcff':'#c6e7ff',main?1.65:.55);
+  }
+  arc(0,0,len,0,1,true);
+  for(const px of [0,len]){
+   const g=ctx.createRadialGradient(px,0,0,px,0,18);
+   g.addColorStop(0,'white');g.addColorStop(.14,'#b3daff');g.addColorStop(.36,'#287affaa');g.addColorStop(1,'#184aff00');
+   ctx.fillStyle=g;ctx.fillRect(px-18,-18,36,36)
+  }
+  ctx.restore();
+  const label=orbit.querySelector('.typed');
+  if(dy>0&&label.textContent){
+   const range=document.createRange();range.selectNodeContents(label);
+   for(const box of range.getClientRects())ctx.clearRect(box.left-r.left-4,box.top-r.top-2,box.width+8,box.height+4)
+  }
+ }
+ orbit.querySelectorAll('a').forEach(link=>{
+  link.addEventListener('pointerenter',()=>{over=link;update()});
+  link.addEventListener('pointerleave',()=>{if(over===link)over=null;update()});
+  link.addEventListener('focus',()=>{if(link.matches(':focus-visible')){focus=link;update()}});
+  link.addEventListener('blur',()=>{focus=null;update()});
+ });
+ window.addEventListener('blur',()=>{over=focus=null;update()});
+})();

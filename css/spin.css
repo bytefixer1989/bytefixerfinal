@@ -1,0 +1,8 @@
+#heroLogo.spin-ready:after{opacity:.42}
+#heroLogo .spin-wheel{position:absolute;inset:-21%;border:0;border-radius:50%;background:transparent;z-index:3;pointer-events:auto;touch-action:manipulation;clip-path:circle(50%);padding:0}
+.spin-wheel:focus-visible,.spin-wheel.light{box-shadow:inset 0 0 0 3px #98bfff;outline:none}
+.spin-wheel i,.spin-wheel i:before,.spin-wheel i:after{position:absolute;inset:2.8%;border-radius:50%;pointer-events:none}
+.spin-wheel i{opacity:0;filter:drop-shadow(0 0 5px #326fff)}
+.spin-wheel i:before,.spin-wheel i:after{content:"";inset:0}
+.spin-wheel i:before{background:conic-gradient(transparent 8deg,#2965ff 65deg,#e7f6ff 81deg,transparent 83deg 143deg,#326aff 180deg,#9ecaff 190deg,transparent 192deg 225deg,#1d53ed 294deg,#fff 327deg,transparent 329deg);mask:radial-gradient(closest-side,transparent 94%,black 96% 98%,transparent)}
+.spin-wheel i:after{background:repeating-conic-gradient(#93bcff 0 1.8deg,transparent 2deg 10deg),conic-gradient(#417cff80,transparent 95deg,#79adff99 140deg,transparent 190deg 360deg);mask:radial-gradient(closest-side,transparent 86%,black 87% 92%,transparent 93%)}
