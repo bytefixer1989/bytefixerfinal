@@ -6,3 +6,10 @@
 .spin-wheel i:before,.spin-wheel i:after{content:"";inset:0}
 .spin-wheel i:before{background:conic-gradient(transparent 8deg,#2965ff 65deg,#e7f6ff 81deg,transparent 83deg 143deg,#326aff 180deg,#9ecaff 190deg,transparent 192deg 225deg,#1d53ed 294deg,#fff 327deg,transparent 329deg);mask:radial-gradient(closest-side,transparent 94%,black 96% 98%,transparent)}
 .spin-wheel i:after{background:repeating-conic-gradient(#93bcff 0 1.8deg,transparent 2deg 10deg),conic-gradient(#417cff80,transparent 95deg,#79adff99 140deg,transparent 190deg 360deg);mask:radial-gradient(closest-side,transparent 86%,black 87% 92%,transparent 93%)}
+
+.light-fx .cursor-smoke,.light-fx .cursor-dot,.light-fx .noise{display:none!important}
+.light-fx .orbit a span:after,.light-fx .logo-glow{animation:none!important;opacity:.5}
+.light-fx #particlesCanvas,.light-fx #warpCanvas{filter:none}
+.light-fx .orbit a span:before{filter:none}
+.light-fx .orbit a span:after{filter:none}
+.light-fx .orbit a{will-change:transform}

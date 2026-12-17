@@ -59,13 +59,22 @@
  }
  function draw(now){
   if(!active)return;
-  frame=requestAnimationFrame(draw);
-  if(now-last<45)return;
+  if(!reduced.matches)frame=requestAnimationFrame(draw);
+  const lite=document.body.classList.contains('light-fx');
+  if(now-last<(lite?75:45))return;
   last=now;
   const r=orbit.getBoundingClientRect(),a=hub.getBoundingClientRect(),b=active.querySelector('span').getBoundingClientRect();
-  const scale=Math.min(devicePixelRatio,2),w=Math.round(r.width*scale),h=Math.round(r.height*scale);
-  if(layer.width!==w||layer.height!==h){layer.width=w;layer.height=h}
-  ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,r.width,r.height);
+  // Paint only the strip between the ring and the selected bubble.
+  const pad=64, sx=Math.floor(Math.min(a.x+a.width/2,b.x+b.width/2)-pad-r.x),
+    sy=Math.floor(Math.min(a.y+a.height/2,b.y+b.height/2)-pad-r.y);
+  const width=Math.ceil(Math.abs(a.x+a.width/2-b.x-b.width/2)+2*pad),
+    height=Math.ceil(Math.abs(a.y+a.height/2-b.y-b.height/2)+2*pad);
+  const scale=Math.min(devicePixelRatio,lite ? .82 : 1.35),w=Math.ceil(width*scale),h=Math.ceil(height*scale);
+  if(layer.width!==w||layer.height!==h){
+   layer.width=w;layer.height=h;layer.style.width=width+'px';layer.style.height=height+'px'
+  }
+  layer.style.transform='translate('+sx+'px,'+sy+'px)';
+  ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,width+1,height+1);ctx.translate(-sx,-sy);
   const x=a.x+a.width/2-r.x,y=a.y+a.height/2-r.y;
   const dx=b.x+b.width/2-r.x-x,dy=b.y+b.height/2-r.y-y;
   const dist=Math.hypot(dx,dy),ux=dx/dist,uy=dy/dist;

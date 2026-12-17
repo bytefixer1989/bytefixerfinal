@@ -18,6 +18,31 @@ revealEls.forEach(el => revealObs.observe(el));
 
 
 if(!reduced){
+ const preference=new URLSearchParams(location.search).get('effects');
+ let lite=preference==='lite';
+ function economize(){
+   lite=true;
+   document.body.classList.add('light-fx');
+   document.body.classList.remove('custom-cursor-active');
+ }
+ if(lite)economize();
+ // Measure sustained slow frames after the initial transition, only in a visible tab.
+ if(!lite && preference!=='full'){
+   let start=0,count=0;
+   function sample(now){
+     if(document.hidden){start=count=0;return}
+     if(!start)start=now;else count++;
+     if(now-start>=1300){
+       if(count*1000/(now-start)<35)economize();
+       return;
+     }
+     requestAnimationFrame(sample)
+   }
+   function probe(){if(!lite&&!document.hidden){start=count=0;requestAnimationFrame(sample)}}
+   setTimeout(probe,2900);
+   document.addEventListener('visibilitychange',()=>{if(document.hidden)start=count=0});
+ }
+
 // ===== HERO INTRO SEQUENCE =====
 (function() {
   const logo = document.getElementById('heroLogo');
@@ -62,7 +87,10 @@ function initWarp(canvasId) {
   let W, H, cx, cy;
   function resize() {
     const rect = c.parentElement.getBoundingClientRect();
-    W = c.width = rect.width; H = c.height = rect.height; cx = W/2; cy = document.querySelector('.orbit').getBoundingClientRect().top + document.querySelector('.orbit').offsetHeight/2 - rect.top;
+    W=rect.width;H=rect.height;
+    const density=Math.min(.65,900/W);
+    c.width=Math.round(W*density);c.height=Math.round(H*density);
+    ctx.scale(c.width/W,c.height/H); cx = W/2; cy = document.querySelector('.orbit').getBoundingClientRect().top + document.querySelector('.orbit').offsetHeight/2 - rect.top;
   }
   resize(); window.addEventListener('resize', resize);
 
@@ -78,7 +106,7 @@ function initWarp(canvasId) {
       this.thickness = 0.3 + Math.random() * 1.2;
     }
     update() {
-      this.dist += this.speed * (1 + this.dist * 0.008);
+      this.dist += 2.4*this.speed * (1 + this.dist * 0.008);
       const p = this.dist / this.maxDist;
       this.opacity = p < 0.1 ? p / 0.1 : Math.min(1, 0.15 + p * 0.6);
       if (this.dist > this.maxDist) this.reset();
@@ -97,7 +125,7 @@ function initWarp(canvasId) {
     }
   }
 
-  const stars = Array.from({length: 200}, () => { const s = new Star(); s.dist = Math.random() * Math.max(W,H) * 0.8; return s; });
+  const stars = Array.from({length: 85}, () => { const s = new Star(); s.dist = Math.random() * Math.max(W,H) * 0.8; return s; });
 
   let isVisible = true;
   if ('IntersectionObserver' in window) {
@@ -107,15 +135,18 @@ function initWarp(canvasId) {
     observer.observe(c.parentElement);
   }
 
-  function animate() {
-    if (isVisible) {
+  let lastDraw=-100;
+  function animate(now=0) {
+    if(isVisible && !document.hidden && now-lastDraw>=48){
+      lastDraw=now;
       ctx.clearRect(0, 0, W, H);
       stars.forEach(s => { s.update(); s.draw(); });
     }
-    requestAnimationFrame(animate);
+    if(!lite) requestAnimationFrame(animate);
   }
 
   animate();
+  window.addEventListener("resize",()=>{if(lite){lastDraw=-100;animate(performance.now())}});
 }
 
 // ===== FLOATING PARTICLES (BLUE) =====
@@ -126,7 +157,10 @@ function initParticles(canvasId) {
   let W, H;
   function resize() {
     const rect = c.parentElement.getBoundingClientRect();
-    W = c.width = rect.width; H = c.height = rect.height;
+    W=rect.width;H=rect.height;
+    const density=Math.min(.65,900/W);
+    c.width=Math.round(W*density);c.height=Math.round(H*density);
+    ctx.scale(c.width/W,c.height/H);
   }
   resize(); window.addEventListener('resize', resize);
 
@@ -142,7 +176,7 @@ function initParticles(canvasId) {
       this.deepBlue = Math.random() > 0.6;
     }
     update(t) {
-      this.x += this.vx; this.y += this.vy;
+      this.x += 2.4*this.vx; this.y += 2.4*this.vy;
       if (this.x < -10) this.x = W + 10; if (this.x > W + 10) this.x = -10;
       if (this.y < -10) this.y = H + 10; if (this.y > H + 10) this.y = -10;
       this.cop = this.op * (0.5 + 0.5 * Math.sin(t * this.ps + this.po));
@@ -160,7 +194,7 @@ function initParticles(canvasId) {
     }
   }
 
-  const ps = Array.from({length: 45}, () => new P());
+  const ps = Array.from({length: 24}, () => new P());
   let t = 0;
 
   let isVisible = true;
@@ -171,15 +205,18 @@ function initParticles(canvasId) {
     observer.observe(c.parentElement);
   }
 
-  function animate() {
-    if (isVisible) {
-      ctx.clearRect(0, 0, W, H); t++;
+  let lastDraw=-100;
+  function animate(now=0) {
+    if(isVisible && !document.hidden && now-lastDraw>=48){
+      lastDraw=now;
+      ctx.clearRect(0, 0, W, H); t+=2.4;
       ps.forEach(p => { p.update(t); p.draw(); });
     }
-    requestAnimationFrame(animate);
+    if(!lite) requestAnimationFrame(animate);
   }
 
   animate();
+  window.addEventListener("resize",()=>{if(lite){lastDraw=-100;animate(performance.now())}});
 }
 
 
@@ -196,10 +233,10 @@ if(label){
  }
  setTimeout(type,3490)
 }
-if(matchMedia('(pointer:fine)').matches){
+if(!lite && matchMedia('(pointer:fine)').matches){
 // ===== CUSTOM CURSOR =====
 (function() {
-  const NUM_BALLS = 18;
+  const NUM_BALLS = 7;
   const balls = [];
   const dot = document.createElement('div');
   dot.className = 'cursor-dot';
@@ -220,13 +257,19 @@ if(matchMedia('(pointer:fine)').matches){
   let mouseX = window.innerWidth / 2;
   let mouseY = window.innerHeight / 2;
 
+  let queued=false;
+  dot.style.transform='translate(-30px,-30px)';
+  for(const ball of balls)ball.el.style.transform='translate(-30px,-30px)';
   window.addEventListener('mousemove', (e) => {
+    if(lite)return;
+    if(!queued){queued=true;requestAnimationFrame(render)}
     mouseX = e.clientX;
     mouseY = e.clientY;
     dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
   });
 
   function render() {
+    if(lite)return;
     let tx = mouseX;
     let ty = mouseY;
     
@@ -241,9 +284,9 @@ if(matchMedia('(pointer:fine)').matches){
       ty = b.y;
     });
 
-    requestAnimationFrame(render);
+    queued=Math.abs(tx-mouseX)+Math.abs(ty-mouseY)>.3;
+    if(queued)requestAnimationFrame(render);
   }
-  requestAnimationFrame(render);
 
   const hoverElements = document.querySelectorAll('a, button, .scroll-indicator');
   hoverElements.forEach(el => {
