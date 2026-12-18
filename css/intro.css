@@ -49,7 +49,7 @@
 #heroLogo:after{inset:-17%;background:repeating-conic-gradient(#659aff88 0 1deg,transparent 1deg 4deg);mask:radial-gradient(closest-side,transparent 88%,#000 90%);border-color:#447aff99}
 #heroTitle{font-size:min(7vw,8.2vh,74px);margin-top:calc(var(--r)*.36 + 10px)}
 .core .typed{margin-top:9px;font-size:min(3vw,3.55vh,31px)}
-.orbit a{animation:none;translate:none!important}
+.orbit a{animation:none;translate:none}
 .orbit a span{position:relative}
 @media(prefers-reduced-motion:no-preference){
  .orbit a{animation:floatEye 10.4s cubic-bezier(.42,0,.58,1) var(--delay) infinite;will-change:transform}

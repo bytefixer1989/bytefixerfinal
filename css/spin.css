@@ -13,3 +13,9 @@
 .light-fx .orbit a span:before{filter:none}
 .light-fx .orbit a span:after{filter:none}
 .light-fx .orbit a{will-change:transform}
+.orbit.moving>a{left:calc(50% - var(--d)/2);top:calc(50% - var(--d)/2)}
+@media(max-width:680px){.orbit.moving>a,.orbit.moving>a.lessons{--d:min(23vw,96px)}}
+@media(max-width:680px){
+ .orbit.moving{--lift:10px;--x:min(36.5vw,222px)}
+ .orbit.moving .core .typed{width:43vw;font-size:min(4vw,19px);margin-top:calc(var(--r)*.43 + 6px)}
+}

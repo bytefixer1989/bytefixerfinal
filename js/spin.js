@@ -170,3 +170,49 @@
  document.addEventListener('visibilitychange',draw);
  still.addEventListener('change',draw);draw();
 })();
+
+;(()=>{
+ const ring=document.querySelector('.orbit');
+ if(!ring)return;
+ const links=[7,2,3,4,9,8,5,6,1].map(n=>ring.querySelector('a:nth-of-type('+n+')'));
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const probe=document.createElement('i');
+ probe.style.cssText='position:absolute;width:var(--x);height:var(--y);visibility:hidden;pointer-events:none';
+ ring.append(probe);
+ let tracks=[],phase=0,held=false;
+ function pause(){
+ const stop=held||document.hidden||links.some(a=>a.matches(':focus-visible'))||!document.body.classList.contains('entered');
+ tracks.forEach(t=>stop?t.pause():t.play())
+ }
+ function layout(){
+ if(tracks.length)phase=tracks[0].currentTime||0;
+ tracks.forEach(t=>t.cancel());tracks=[];
+ ring.classList.toggle('moving',!reduced.matches);
+ if(reduced.matches)return;
+ const x=probe.offsetWidth,y=probe.offsetHeight*.96;
+ const points=[],dist=[0];
+ for(let i=0;i<=720;i++){
+ const a=i*Math.PI/360,p=[x*Math.sin(a),-y*Math.cos(a)];
+ if(i)dist[i]=dist[i-1]+Math.hypot(p[0]-points[i-1][0],p[1]-points[i-1][1]);
+ points.push(p)
+ }
+ const frames=Array.from({length:270},(_,i)=>{
+ const j=dist.findIndex(d=>d>=dist[720]*i/270);
+ return {translate:points[j].map(v=>v.toFixed(2)+'px').join(' ')}
+ });
+ const duration=document.body.classList.contains('light-fx')?90000:72000;
+ tracks=links.map((a,i)=>{
+ const t=a.animate([...frames.slice(i*30),...frames.slice(0,i*30+1)],{duration,iterations:Infinity});
+ t.currentTime=phase;return t
+ });
+ pause()
+ }
+ for(const a of links){
+ a.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){held=true;pause()}});
+ a.addEventListener('pointerleave',()=>{held=false;pause()});
+ a.addEventListener('focus',pause);a.addEventListener('blur',()=>requestAnimationFrame(pause))
+ }
+ new MutationObserver(pause).observe(document.body,{attributes:true,attributeFilter:['class']});
+ new ResizeObserver(layout).observe(probe);
+ reduced.addEventListener('change',layout);document.addEventListener('visibilitychange',pause);
+})();
